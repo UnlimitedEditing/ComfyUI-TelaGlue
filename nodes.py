@@ -125,7 +125,8 @@ class UE_TelaRender:
         mm.unload_all_models()
         mm.soft_empty_cache()
         exe = _binary()
-        env = dict(os.environ, TELA_CACHE="/tmp/tela-cache", HF_HUB_OFFLINE="1")
+        env = dict(os.environ, TELA_CACHE="/tmp/tela-cache", HF_HUB_OFFLINE="1",
+                   TELA_MODELS=folder_paths.models_dir)
         _ffmpeg(env)
 
         prompt_file = "/tmp/tela_prompt.txt"
@@ -144,6 +145,7 @@ class UE_TelaRender:
                "--checkpoint", _model("diffusion_models", "minimax_h3_ref2va_pruned_int8_convrot.safetensors"),
                "--text-encoder", _model("text_encoders", "qwen3vl_32b_minimax_h3_int4.safetensors"),
                "--video-vae", _model("vae", "minimax_h3_video_vae_int8_convrot.safetensors"),
+               "--video-vae-decode", _model("vae", "minimax_h3_video_vae_int8_convrot.safetensors"),
                "--audio-vae", _model("vae", "minimax_h3_audio_vae_fp32.safetensors"),
                "--quant", "dit=int8", "--quant", "vae-video-dec=int8",
                "--lora", _model("loras", "pika_h3_flex_ref2va_v1_bf16.safetensors") + ":1.0:fold",
